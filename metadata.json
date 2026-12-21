@@ -1,0 +1,6 @@
+{
+  "name": "Elite Jet",
+  "description": "Private jet charter planned around your itinerary, timing, and priorities. Explore an interactive cabin walkthrough, charter overview, and quote requests from Elite Jet LLC in Boynton Beach, Florida.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

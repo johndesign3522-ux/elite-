@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #05261a;
+  --color-surface: #0b3321;
+  --color-surface-elevated: #113e29;
+  --color-surface-muted: #021d12;
+  --color-surface-pressed: #1b5238;
+  --color-surface-inverse: #fbf3e3;
+  --color-surface-inverse-elevated: #ffffff;
+  --color-surface-inverse-hover: #f3ead7;
+  --color-text-primary: #fbf3e3;
+  --color-text-secondary: #b7c4a6;
+  --color-text-inverse: #021d12;
+  --color-text-inverse-secondary: #3a5042;
+  --color-gold: #e6cd8a;
+  --color-gold-inverse: #a3822b;
+  --color-sage: #8a9a5b;
+  --color-sage-hover: #9fae70;
+  --color-border-brand: #7f8c58;
+  --color-border-subtle: rgba(251, 243, 227, 0.16);
+  --color-border-inverse: #e6dac0;
+  --font-serif: "Lora", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  background-color: #05261a;
+  color: #fbf3e3;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background-color: #05261a;
+  color: #fbf3e3;
+}
+
+.font-display {
+  font-family: var(--font-serif);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.editorial-link {
+  position: relative;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms var(--ease-editorial);
+}
+
+.editorial-link:hover::after,
+.editorial-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Native dialog backdrop transition */
+dialog::backdrop {
+  background: rgba(2, 29, 18, 0.82);
+  backdrop-filter: blur(8px);
+}
+
+dialog[open] {
+  animation: dialogReveal 240ms var(--ease-editorial);
+}
+
+@keyframes dialogReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes sectionCurtain {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.panel-reveal {
+  animation: sectionCurtain 360ms var(--ease-editorial);
+}
+
+/* Subtle horizontal scroll progress indicator */
+.scroll-progress-bar {
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.parallax-layer {
+  will-change: transform;
+}
+
+/* Hide scrollbars cleanly where used */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
