@@ -37,11 +37,20 @@ export function LegalDialog({ dialogType, onClose, onJumpToInquiry }: LegalDialo
       className="m-auto w-[calc(100%-2rem)] max-w-2xl rounded-xl border border-[#fbf3e3]/20 bg-[#05261a] p-0 text-[#fbf3e3] shadow-2xl"
     >
       <div className="flex items-center justify-between gap-4 border-b border-[#fbf3e3]/15 bg-[#021d12] px-6 py-4">
-        <h2 id="elite-dialog-title" className="font-display text-lg font-medium text-[#fbf3e3]">
-          {dialogType === 'quote'
-            ? 'Request a private charter quote'
-            : legalDoc?.title ?? 'Elite Jet'}
-        </h2>
+        <div className="flex items-center gap-4">
+          <img
+            src={SITE.assets.brandLogo}
+            alt={SITE.brand}
+            width={132}
+            height={24}
+            className="h-5 w-auto object-contain"
+          />
+          <h2 id="elite-dialog-title" className="sr-only sm:not-sr-only sm:border-l sm:border-[#fbf3e3]/20 sm:pl-4 font-display text-sm font-medium text-[#e6cd8a]">
+            {dialogType === 'quote'
+              ? 'Request a quote'
+              : legalDoc?.title ?? 'Elite Jet'}
+          </h2>
+        </div>
         <button
           type="button"
           onClick={onClose}

@@ -6,12 +6,15 @@ import {
   buildWhatsAppPrefillUrl,
   clamp01,
   computeParallaxOffset,
+  computeSplitOffset,
   computeStickyProgress,
   computeViewportProgress,
   getActiveChapterIndex,
   getChapterOpacity,
   getFrameIndexForProgress,
   getFrameUrl,
+  getRollingFocusIndex,
+  normalizeRoute,
   validateQuoteForm,
 } from './scrollStory';
 
@@ -129,4 +132,23 @@ test('validateQuoteForm catches empty/invalid fields and accepts valid entries',
   });
   assert.equal(ok.valid, true);
   assert.deepEqual(ok.errors, {});
+});
+
+test('normalizeRoute maps 3 canonical Elite Jet pages cleanly', () => {
+  assert.equal(normalizeRoute('/'), '/');
+  assert.equal(normalizeRoute('/private-jet-charter'), '/private-jet-charter');
+  assert.equal(normalizeRoute('/private-jet-charter/'), '/private-jet-charter');
+  assert.equal(normalizeRoute('/services'), '/private-jet-charter');
+  assert.equal(normalizeRoute('/about'), '/about');
+  assert.equal(normalizeRoute('/about/'), '/about');
+  assert.equal(normalizeRoute('/unknown'), '/');
+});
+
+test('computeSplitOffset and getRollingFocusIndex follow scroll progress and reduced motion', () => {
+  assert.equal(computeSplitOffset(0.5, 96, true), 0);
+  assert.equal(computeSplitOffset(0, 96, false), 0);
+  assert.ok(computeSplitOffset(0.65, 96, false) > 90);
+  assert.equal(getRollingFocusIndex(0, 5), 0);
+  assert.equal(getRollingFocusIndex(0.5, 5), 2);
+  assert.equal(getRollingFocusIndex(1, 5), 4);
 });

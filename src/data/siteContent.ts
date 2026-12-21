@@ -39,10 +39,20 @@ export interface FaqItem {
   answer: string;
 }
 
+export type PageRoute = '/' | '/private-jet-charter' | '/about';
+
+export const ROUTES: { path: PageRoute; label: string }[] = [
+  { path: '/', label: 'Home' },
+  { path: '/private-jet-charter', label: 'Services' },
+  { path: '/about', label: 'About us' },
+];
+
 export const SITE = {
   brand: 'Elite Jet',
   legalEntity: 'Elite Jet LLC',
   officialUrl: 'https://elitejetllc.com/',
+  instagramUrl: 'https://www.instagram.com/flyelitejet.llc/',
+  instagramHandle: '@flyelitejet.llc',
   jetInsightUrl: 'https://client.jetinsight.com/embed/elite-jet-llc/Web-Request?',
   email: 'info@elitejetllc.com',
   address: '8435 Grand Prix Lane, Boynton Beach, FL 33472, United States',
@@ -63,7 +73,8 @@ export const SITE = {
     aboutCabin: '/assets/elite/about-cabin.webp',
     privateCharterFlight: '/assets/elite/private-charter-flight.webp',
     privateCharterOpening: '/assets/elite/private-charter-opening.webp',
-    brandMark: '/assets/brand/elite-jet-mark.svg',
+    brandLogo: '/assets/brand/elite-jet-primary-dark.svg',
+    brandFavicon: '/assets/brand/elite-jet-favicon.svg',
     whatsappGlyph: '/assets/brand/whatsapp-glyph.svg',
   },
 } as const;

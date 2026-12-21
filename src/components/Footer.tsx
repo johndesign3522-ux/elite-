@@ -1,21 +1,35 @@
 import { ArrowUpRight } from 'lucide-react';
-import { SITE } from '../data/siteContent';
+import { type PageRoute, SITE } from '../data/siteContent';
 
 interface FooterProps {
-  onNavigate: (sectionId: string) => void;
+  onNavigateRoute: (route: PageRoute, hash?: string) => void;
   onOpenDialog: (type: 'quote' | 'privacy' | 'terms') => void;
 }
 
-export function Footer({ onNavigate, onOpenDialog }: FooterProps) {
+export function Footer({ onNavigateRoute, onOpenDialog }: FooterProps) {
   return (
     <footer className="bg-[#021d12] text-[#fbf3e3] border-t border-[#fbf3e3]/12 pt-20 pb-10">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-12 pb-16 border-b border-[#fbf3e3]/12">
           <div className="lg:col-span-5">
-            <p className="font-display text-2xl font-medium text-[#fbf3e3]">
-              {SITE.brand}
-            </p>
-            <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#b7c4a6]">
+            <a
+              href="/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigateRoute('/');
+              }}
+              aria-label="Elite Jet home"
+              className="inline-block"
+            >
+              <img
+                src={SITE.assets.brandLogo}
+                alt={SITE.brand}
+                width={188}
+                height={34}
+                className="h-7 w-auto object-contain"
+              />
+            </a>
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#b7c4a6]">
               Private jet charter planned around your itinerary, timing, and priorities.
             </p>
             <p className="mt-4 text-xs leading-relaxed text-[#b7c4a6]/80">
@@ -25,27 +39,27 @@ export function Footer({ onNavigate, onOpenDialog }: FooterProps) {
 
           <nav aria-label="Explore" className="lg:col-span-2">
             <h3 className="text-xs font-semibold tracking-[0.12em] uppercase text-[#e6cd8a]">
-              Explore
+              Pages
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-[#b7c4a6]">
               <li>
                 <a
-                  href="#experience"
+                  href="/"
                   onClick={(e) => {
                     e.preventDefault();
-                    onNavigate('experience');
+                    onNavigateRoute('/');
                   }}
                   className="hover:text-[#fbf3e3] transition-colors"
                 >
-                  Experience
+                  Home
                 </a>
               </li>
               <li>
                 <a
-                  href="#services"
+                  href="/private-jet-charter"
                   onClick={(e) => {
                     e.preventDefault();
-                    onNavigate('services');
+                    onNavigateRoute('/private-jet-charter');
                   }}
                   className="hover:text-[#fbf3e3] transition-colors"
                 >
@@ -54,10 +68,10 @@ export function Footer({ onNavigate, onOpenDialog }: FooterProps) {
               </li>
               <li>
                 <a
-                  href="#about"
+                  href="/about"
                   onClick={(e) => {
                     e.preventDefault();
-                    onNavigate('about');
+                    onNavigateRoute('/about');
                   }}
                   className="hover:text-[#fbf3e3] transition-colors"
                 >
@@ -66,14 +80,14 @@ export function Footer({ onNavigate, onOpenDialog }: FooterProps) {
               </li>
               <li>
                 <a
-                  href="#process"
+                  href="/#location"
                   onClick={(e) => {
                     e.preventDefault();
-                    onNavigate('process');
+                    onNavigateRoute('/', 'location');
                   }}
                   className="hover:text-[#fbf3e3] transition-colors"
                 >
-                  How it works
+                  Directions &amp; quote
                 </a>
               </li>
             </ul>
@@ -101,6 +115,17 @@ export function Footer({ onNavigate, onOpenDialog }: FooterProps) {
                   className="inline-flex items-center gap-1 hover:text-[#fbf3e3] transition-colors"
                 >
                   Google Maps directions
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href={SITE.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 hover:text-[#fbf3e3] transition-colors"
+                >
+                  Instagram ({SITE.instagramHandle})
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               </li>
@@ -160,7 +185,6 @@ export function Footer({ onNavigate, onOpenDialog }: FooterProps) {
           </nav>
         </div>
 
-        {/* Webild-inspired display masthead at footer base (clean standalone typography) */}
         <div className="pt-10 pb-6 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <p className="font-display text-5xl sm:text-7xl lg:text-8xl font-medium tracking-tight text-[#fbf3e3]/90 leading-none select-none">
             {SITE.brand}

@@ -181,3 +181,40 @@ export function buildWhatsAppPrefillUrl(values: QuoteFormValues): string {
   if (values.notes.trim()) parts.push(`Notes: ${values.notes.trim()}`);
   return `https://wa.me/19144338071?text=${encodeURIComponent(parts.join('\n'))}`;
 }
+
+export type AppRoute = '/' | '/private-jet-charter' | '/about';
+
+export function normalizeRoute(pathname: string): AppRoute {
+  const clean = pathname.replace(/\/+$/, '') || '/';
+  if (clean === '/private-jet-charter' || clean === '/services') {
+    return '/private-jet-charter';
+  }
+  if (clean === '/about') {
+    return '/about';
+  }
+  return '/';
+}
+
+/**
+ * Computes outward horizontal split offset (0..maxPx) for parted display headlines
+ * inspired by the reference site's "ROOM TO <-> BREATHE" transition.
+ */
+export function computeSplitOffset(
+  progress: number,
+  maxPx: number,
+  reducedMotion: boolean
+): number {
+  if (reducedMotion || !Number.isFinite(maxPx)) return 0;
+  const p = clamp01((clamp01(progress) - 0.12) / 0.52);
+  return Math.round(p * maxPx * 100) / 100;
+}
+
+/**
+ * Maps section scroll progress (0..1) to an integer index in a vertical rolling list.
+ */
+export function getRollingFocusIndex(progress: number, count: number): number {
+  if (count <= 1) return 0;
+  const p = clamp01((clamp01(progress) - 0.15) / 0.7);
+  return Math.min(count - 1, Math.max(0, Math.round(p * (count - 1))));
+}
+

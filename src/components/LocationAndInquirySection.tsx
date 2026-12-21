@@ -144,6 +144,15 @@ export function LocationAndInquirySection() {
                 <span>Chat on WhatsApp</span>
               </a>
               <a
+                href={SITE.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 hover:text-[#021d12] transition-colors"
+              >
+                <ArrowUpRight className="h-4 w-4 text-[#a3822b]" aria-hidden="true" />
+                <span>Instagram: {SITE.instagramHandle}</span>
+              </a>
+              <a
                 href={SITE.officialUrl}
                 target="_blank"
                 rel="noopener noreferrer"

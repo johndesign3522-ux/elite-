@@ -128,6 +128,44 @@ dialog[open] {
   animation: sectionCurtain 360ms var(--ease-editorial);
 }
 
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-enter {
+  animation: pageEnter 520ms var(--ease-editorial);
+}
+
+@keyframes curtainSwipe {
+  0% {
+    transform: scaleY(0);
+    transform-origin: bottom center;
+  }
+  42% {
+    transform: scaleY(1);
+    transform-origin: bottom center;
+  }
+  58% {
+    transform: scaleY(1);
+    transform-origin: top center;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: top center;
+  }
+}
+
+.page-curtain-active {
+  animation: curtainSwipe 640ms var(--ease-editorial) forwards;
+}
+
 /* Subtle horizontal scroll progress indicator */
 .scroll-progress-bar {
   transform-origin: left center;

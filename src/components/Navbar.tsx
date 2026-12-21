@@ -1,21 +1,21 @@
 import { Menu, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { SITE } from '../data/siteContent';
+import { type PageRoute, SITE } from '../data/siteContent';
 
 interface NavbarProps {
+  currentRoute: PageRoute;
+  onNavigateRoute: (route: PageRoute, hash?: string) => void;
   onOpenQuote: () => void;
-  onNavigate: (sectionId: string) => void;
 }
 
-const NAV_LINKS = [
-  { id: 'experience', label: 'Experience' },
-  { id: 'services', label: 'Services' },
-  { id: 'about', label: 'About us' },
-  { id: 'process', label: 'Process' },
-  { id: 'location', label: 'Location' },
-] as const;
+const NAV_ITEMS: { route: PageRoute; hash?: string; label: string }[] = [
+  { route: '/', label: 'Home' },
+  { route: '/private-jet-charter', label: 'Services' },
+  { route: '/about', label: 'About us' },
+  { route: '/', hash: 'location', label: 'Directions' },
+];
 
-export function Navbar({ onOpenQuote, onNavigate }: NavbarProps) {
+export function Navbar({ currentRoute, onNavigateRoute, onOpenQuote }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [scrollRatio, setScrollRatio] = useState(0);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -43,55 +43,69 @@ export function Navbar({ onOpenQuote, onNavigate }: NavbarProps) {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };
-  }, []);
+  }, [currentRoute]);
 
-  const handleLinkClick = (id: string) => {
+  const handleNav = (route: PageRoute, hash?: string) => {
     setMobileOpen(false);
-    onNavigate(id);
+    onNavigateRoute(route, hash);
   };
 
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
-        scrolled || mobileOpen
+        scrolled || mobileOpen || currentRoute !== '/'
           ? 'bg-[#05261a]/95 backdrop-blur-md border-b border-[#fbf3e3]/15'
           : 'bg-gradient-to-b from-[#021d12]/80 via-[#021d12]/35 to-transparent border-b border-transparent'
       }`}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-8 px-5 sm:px-8 lg:px-10">
-        {/* Zone 1: Single-line brand wordmark */}
+        {/* Zone 1: Official Elite Jet primary dark logo from elitejetllc.com */}
         <a
-          href="#top"
+          href="/"
           onClick={(e) => {
             e.preventDefault();
-            handleLinkClick('top');
+            handleNav('/');
           }}
-          className="font-display text-xl font-semibold tracking-tight text-[#fbf3e3] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e6cd8a]"
+          aria-label="Elite Jet home"
+          className="inline-flex items-center shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e6cd8a]"
         >
-          {SITE.brand}
+          <img
+            src={SITE.assets.brandLogo}
+            alt={SITE.brand}
+            width={166}
+            height={30}
+            className="h-6 sm:h-7 w-auto object-contain"
+          />
         </a>
 
-        {/* Zone 2: Concise single-line nav links */}
+        {/* Zone 2: Clean 3-page navigation + Directions */}
         <nav
           aria-label="Primary navigation"
           className="hidden md:flex items-center gap-7 text-sm font-medium text-[#fbf3e3]/85"
         >
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.id}
-              href={`#${link.id}`}
-              onClick={(e) => {
-                e.preventDefault();
-                handleLinkClick(link.id);
-              }}
-              className="editorial-link whitespace-nowrap shrink-0 py-1 hover:text-[#fbf3e3] transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e6cd8a]"
-            >
-              {link.label}
-            </a>
-          ))}
+          {NAV_ITEMS.map((item) => {
+            const href = item.hash ? `${item.route}#${item.hash}` : item.route;
+            const isActive = !item.hash && currentRoute === item.route;
+            return (
+              <a
+                key={item.label}
+                href={href}
+                aria-current={isActive ? 'page' : undefined}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNav(item.route, item.hash);
+                }}
+                className={`editorial-link whitespace-nowrap shrink-0 py-1 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e6cd8a] ${
+                  isActive ? 'text-[#e6cd8a]' : 'hover:text-[#fbf3e3]'
+                }`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
         </nav>
 
-        {/* Zone 3: Single primary action + mobile drawer trigger */}
+        {/* Zone 3: Primary Quote CTA + mobile drawer button */}
         <div className="flex items-center gap-3 shrink-0">
           <button
             type="button"
@@ -129,19 +143,26 @@ export function Navbar({ onOpenQuote, onNavigate }: NavbarProps) {
           className="md:hidden panel-reveal bg-[#05261a] border-t border-[#fbf3e3]/15 px-5 py-5"
         >
           <div className="flex flex-col gap-1">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.id}
-                href={`#${link.id}`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleLinkClick(link.id);
-                }}
-                className="flex min-h-[44px] items-center border-b border-[#fbf3e3]/10 text-base font-medium text-[#fbf3e3] hover:text-[#e6cd8a] transition-colors"
-              >
-                {link.label}
-              </a>
-            ))}
+            {NAV_ITEMS.map((item) => {
+              const href = item.hash ? `${item.route}#${item.hash}` : item.route;
+              const isActive = !item.hash && currentRoute === item.route;
+              return (
+                <a
+                  key={item.label}
+                  href={href}
+                  aria-current={isActive ? 'page' : undefined}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleNav(item.route, item.hash);
+                  }}
+                  className={`flex min-h-[44px] items-center border-b border-[#fbf3e3]/10 text-base font-medium transition-colors ${
+                    isActive ? 'text-[#e6cd8a]' : 'text-[#fbf3e3] hover:text-[#e6cd8a]'
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
           </div>
           <button
             type="button"
